@@ -1,0 +1,263 @@
+/* --- basic page setup --- */
+body {
+    background-image: url('astana.jpg'); /* set background image */
+    background-size: cover; /* make sure image covers the whole page */
+    background-position: center center; /* keep it centered */
+    background-attachment: fixed; /* makes background stay when scrolling */
+    background-repeat: no-repeat; /* no repeated image */
+    color: #a0aec0; /* main text color */
+    font-family: 'Inter', sans-serif; /* font style */
+    -webkit-font-smoothing: antialiased; /* smoother text for chrome/safari */
+    -moz-osx-font-smoothing: grayscale; /* smoother text for firefox on mac */
+    margin: 0; /* remove default margin */
+    position: relative;
+    z-index: 0;
+}
+
+/* add a dark layer on top of background for better contrast */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 32, 44, 0.85); /* dark blue overlay */
+    z-index: -1; /* keep it behind everything else */
+}
+
+
+/* --- header section --- */
+header {
+    text-align: center;
+    padding: 3rem 1rem; /* space around the header */
+}
+
+header h1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+    color: rgb(229 231 235);
+    letter-spacing: -0.025em; /* slightly tighter text */
+    margin: 0;
+}
+
+header p {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: rgb(160 174 192);
+}
+
+
+/* --- main content and timeline area --- */
+main {
+    max-width: 1024px; /* limit width so it’s not too wide */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2rem 1.5rem;
+}
+
+#timeline-container {
+    position: relative;
+}
+
+/* middle vertical line of the timeline */
+#timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%; /* place in the middle */
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background-color: #4a5568;
+    z-index: -1;
+}
+
+
+/* --- each timeline section (date + content) --- */
+#timeline-container section {
+    position: relative;
+    margin-bottom: 4rem; /* space between events */
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* circle on the timeline line */
+#timeline-container section::before {
+    content: '';
+    position: absolute;
+    top: 1.8rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: #4a5568;
+    border: 4px solid #1a202c;
+    border-radius: 50%; /* make it a circle */
+    z-index: 1;
+}
+
+
+/* --- timeline boxes --- */
+#timeline-container section > div:nth-of-type(1),
+#timeline-container section > div:nth-of-type(3) {
+    background-color: rgb(45 55 72);
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+                0 4px 6px -4px rgb(0 0 0 / 0.1);
+    width: 100%;
+    box-sizing: border-box; /* include padding in width */
+}
+
+/* date box */
+#timeline-container section > div:nth-of-type(1) {
+    padding: 0.75rem 1.5rem;
+    width: fit-content; /* box only as wide as the text */
+    text-align: center;
+    margin: 0 auto; /* center it on smaller screens */
+}
+
+/* text/content box */
+#timeline-container section > div:nth-of-type(3) {
+    padding: 2rem;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- text styles inside timeline --- */
+#timeline-container h2 {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: rgb(229 231 235);
+    margin: 0;
+}
+
+#timeline-container h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: rgb(247 250 252);
+    margin: 0 0 0.5rem 0;
+}
+
+#timeline-container p {
+    color: rgb(160 174 192);
+    margin: 0;
+    line-height: 1.6;
+    text-align: justify; /* align text neatly on both sides */
+}
+
+
+/* --- scroll animation --- */
+#timeline-container section > div:nth-of-type(1),
+#timeline-container section > div:nth-of-type(3) {
+    transform: translateY(50px); /* start a bit lower */
+    opacity: 0; /* start invisible */
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+/* when visible (usually with JS), make it appear */
+#timeline-container section > div.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+/* --- footer section --- */
+footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    margin-top: 4rem;
+}
+
+footer p {
+    color: rgb(107 114 128);
+}
+
+
+/* --- responsive styles for bigger screens --- */
+@media (min-width: 768px) {
+    header {
+        padding: 5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 3.75rem;
+        line-height: 1;
+    }
+
+    header p {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+    }
+
+    /* timeline layout on desktop */
+    #timeline-container section {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+    }
+
+    #timeline-container section > div {
+        width: 50% !important;
+        margin: 0 !important;
+    }
+    
+    /* left side (date) */
+    #timeline-container section > div:nth-of-type(1) {
+        padding: 0 2rem 0 0;
+        display: flex;
+        justify-content: flex-end;
+        background-color: transparent; /* remove background on column */
+        box-shadow: none;
+    }
+
+    /* make the date text itself look like a small box */
+    #timeline-container section > div:nth-of-type(1) > h2 {
+        background-color: rgb(45 55 72);
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+                    0 4px 6px -4px rgb(0 0 0 / 0.1);
+        padding: 0.75rem 1.5rem;
+        width: fit-content;
+        text-align: center;
+    }
+    
+    /* small space in the middle for the line */
+    #timeline-container section > div:nth-of-type(2) {
+        width: 3rem !important;
+    }
+
+    /* right side (content) */
+    #timeline-container section > div:nth-of-type(3) {
+        padding-left: 2rem;
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    /* flip the layout every other event */
+    #timeline-container section:nth-of-type(even) {
+        flex-direction: row-reverse;
+    }
+
+    #timeline-container section:nth-of-type(even) > div:nth-of-type(1) {
+        padding: 0 0 0 2rem;
+        justify-content: flex-start;
+    }
+
+    #timeline-container section:nth-of-type(even) > div:nth-of-type(3) {
+        padding-left: 0;
+        padding-right: 2rem;
+        justify-content: flex-end;
+    }
+
+    /* make even sections' text align to the right */
+    #timeline-container section:nth-of-type(even) > div:nth-of-type(3) > h3,
+    #timeline-container section:nth-of-type(even) > div:nth-of-type(3) > p {
+        text-align: right;
+    }
+}
